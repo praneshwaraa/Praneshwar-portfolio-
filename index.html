@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praneshwar A S | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080b18;
+    --card: #11182b;
+    --accent: #6c8cff;
+    --purple: #a66cff;
+    --text: #f4f5ff;
+    --muted: #a4abc1;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,24,.95);
+    border-bottom: 1px solid #252c43;
+    padding: 17px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+section {
+    padding: 85px 10%;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 80% 20%, #25245a 0, transparent 35%),
+      radial-gradient(circle at 10% 80%, #152b50 0, transparent 35%);
+}
+
+.tag {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #6c8cff, #bd79ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h3 {
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 18px 0 28px;
+    color: var(--muted);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #5279ff, #985dff);
+    color: white;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #6c8cff55;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+.about-text {
+    color: var(--muted);
+    max-width: 850px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #26314c;
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px #0005;
+}
+
+.card h3 {
+    color: #8ea7ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.skill {
+    display: inline-block;
+    padding: 9px 16px;
+    margin: 6px;
+    border: 1px solid #394a75;
+    background: #151f38;
+    color: #c5d1ff;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.timeline {
+    border-left: 2px solid var(--accent);
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 28px;
+}
+
+.timeline-item h3 {
+    color: #9eb2ff;
+}
+
+.timeline-item p {
+    color: var(--muted);
+}
+
+.contact-card {
+    text-align: center;
+    background: linear-gradient(135deg, #152348, #24163e);
+    border: 1px solid #43518a;
+    border-radius: 18px;
+    padding: 40px 20px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin: 12px 0 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid #252c43;
+    font-size: 13px;
+}
+
+.reveal {
+    animation: appear 1s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #101629;
+        flex-direction: column;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">PRANESHWAR.</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#achievements" onclick="closeMenu()">Achievements</a></li>
+        <li><a href="#education" onclick="closeMenu()">Education</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <span class="tag">WELCOME TO MY PORTFOLIO</span>
+
+    <h1>Hi, I'm <span>Praneshwar A S</span></h1>
+
+    <h3>First-Year B.E. VLSI Engineering Student</h3>
+
+    <p>
+        Exploring Technology, Building Ideas, Creating Impact.
+        Passionate about electronics, emerging technologies,
+        IoT, embedded systems and innovation.
+    </p>
+
+    <div>
+        <a href="#projects" class="btn">Explore My Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Get to know me</p>
+
+    <p class="about-text">
+        I am Praneshwar A S, a first-year B.E. VLSI Engineering
+        student at KPR Institute of Engineering and Technology,
+        Coimbatore. I am passionate about electronics, emerging
+        technologies, IoT and embedded systems.
+
+        I enjoy learning new technologies, developing innovative
+        project ideas, participating in hackathons, collaborating
+        with teams and continuously improving my technical skills.
+        My goal is to turn creative ideas into meaningful solutions.
+    </p>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Technologies I am exploring</p>
+
+    <div class="card">
+        <span class="skill">C Programming</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Arduino</span>
+        <span class="skill">IoT</span>
+        <span class="skill">VLSI</span>
+        <span class="skill">Embedded Systems</span>
+        <span class="skill">Electronics</span>
+        <span class="skill">Problem Solving</span>
+        <span class="skill">Teamwork</span>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Ideas and innovations</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Smart Home Automation</h3>
+            <p>
+                A project focused on smart home automation
+                and technology-based control of home appliances.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Accident Detection System</h3>
+            <p>
+                An innovative project idea focused on
+                accident detection and improving road safety.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Money Subsidence</h3>
+            <p>
+                Add your project explanation, technology used
+                and project outcomes here.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+    <h2 class="section-title">Hackathons & Events</h2>
+    <p class="section-subtitle">Learning, participation and innovation</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>SIH 2026</h3>
+            <p>Smart India Hackathon.</p>
+        </div>
+
+        <div class="card">
+            <h3>Configure 2026</h3>
+            <p>Hackathon participation and innovation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fusion Hackathon</h3>
+            <p>Exploring creative solutions through teamwork.</p>
+        </div>
+
+        <div class="card">
+            <h3>Srishti 2026</h3>
+            <p>College event and learning experience.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">My academic journey</p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>B.E. VLSI Engineering</h3>
+            <p>KPR Institute of Engineering and Technology</p>
+            <p>Coimbatore | First Year</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LEARNING -->
+
+<section id="learning">
+    <h2 class="section-title">Currently Learning</h2>
+    <p class="section-subtitle">Growing every day</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Programming</h3>
+            <p>Improving my programming and problem-solving skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>Electronics</h3>
+            <p>Exploring electronic circuits and VLSI concepts.</p>
+        </div>
+
+        <div class="card">
+            <h3>Innovation</h3>
+            <p>Learning to develop practical technology solutions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-card">
+        <h2>Let's Connect!</h2>
+
+        <p>
+            Have an idea, project or opportunity?
+            Feel free to connect with me.
+        </p>
+
+        <!-- Replace this with your real email -->
+        <a class="btn" href="mailto:your.email@example.com">
+            Email Me
+        </a>
+
+        <!-- Replace # with your actual profile URLs -->
+        <a class="btn btn-outline"
+           href="https://github.com/praneshwaraa"
+           target="_blank">
+            GitHub
+        </a>
+
+        <a class="btn btn-outline"
+           href="https://www.linkedin.com/"
+           target="_blank">
+            LinkedIn
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Praneshwar A S | Personal Portfolio</p>
+    <p>Designed with passion and creativity.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
